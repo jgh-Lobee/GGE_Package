@@ -1,0 +1,39 @@
+using System;
+using UnityEngine;
+
+namespace GridMap
+{
+    [Serializable]
+    public class GridMapData
+    {
+        public int format = 1;
+        public GridSettingsData grid = new();
+        public float[] pivot = new float[2] { 0f, 0f };
+        public GridLayerData[] layers = new GridLayerData[0];
+
+    }
+
+    [Serializable]
+    public class GridSettingsData
+    {
+        public float[] cellSize = new float[3] { 1f, 1f, 0f };
+        public float[] cellGap = new float[3] { 0f, 0f, 0f };
+    }
+
+    [Serializable]
+    public class GridLayerData
+    {
+        public string id;
+        public string kind; // "tile" : place in grid, "object" : place as object
+        public AssetRefData asset = new();
+        public int[] footprint = new int[0]; // [width, height]. sprite if its empty
+        public int[] cells = new int[0];
+    }
+
+    [Serializable]
+    public class AssetRefData
+    {
+        public string guid;
+        public long localId;
+    }
+}
