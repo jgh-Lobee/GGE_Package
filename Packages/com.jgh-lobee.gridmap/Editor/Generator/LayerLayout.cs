@@ -1,3 +1,6 @@
+// Position math
+// 위치 관련 연산
+
 using UnityEngine;
 
 namespace GridMap

@@ -1,3 +1,6 @@
+// Optional auto generation when '.gridmap' is imported
+// '.gridmap' 파일을 가져왔을 때 자동으로 다시 생성할 지 여부
+
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;

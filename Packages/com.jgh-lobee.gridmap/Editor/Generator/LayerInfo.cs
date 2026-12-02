@@ -1,3 +1,6 @@
+// One Layer ready to generate
+// 생성 준비가 완료된 레이어
+
 using System.Collections.Generic;
 using UnityEngine;
 

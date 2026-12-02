@@ -1,3 +1,6 @@
+// Get sprite from TileBase types for thumbnail
+// 썸네일에 쓰기위해 Tilebase 타입으로 스프라이트를 가져옴
+
 using UnityEngine;
 using UnityEngine.Tilemaps;
 

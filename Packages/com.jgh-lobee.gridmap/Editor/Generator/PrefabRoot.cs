@@ -1,3 +1,5 @@
+// Open and save generated prefab and managing
+// 생성된 프리팹을 열고 저장하고 관리
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;

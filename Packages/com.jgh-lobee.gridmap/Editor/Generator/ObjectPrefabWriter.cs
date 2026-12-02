@@ -1,3 +1,6 @@
+// Write object layers placed at GGE
+// GGE 에서 배치한 오브젝트 레이어를 생성
+
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;

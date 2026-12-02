@@ -1,3 +1,6 @@
+// Inspector of '.gridmap'. layer summary, Generate prefabs button.
+// '.gridmap' 파일의 인스펙터 내용. 레이어 요약본, 프리팹 생성 버튼
+
 using UnityEngine;
 using UnityEditor.AssetImporters;
 using UnityEditor;

@@ -1,3 +1,6 @@
+// Export 'catalog.json' and thumbnails into "<project>/GridMapCache".
+// catalog.json 과 썸네일을 내보내 "<project>/GridMapCache" 위치에 저장
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -27,6 +30,10 @@ namespace GridMap
 
         public static GridMapCatalog Export(string[] folders)
         {
+            // it does not wait for AssetPreview, so pendings don't have their own thumbnail but the default icon.
+            // nobody calls currently.
+            // call it only in batch mode.
+
             List<PendingPreview> pending = new();
             GridMapCatalog catalog = Collect(folders, pending);
 
@@ -42,7 +49,7 @@ namespace GridMap
 
         public static void BeginExport(string[] folders, Action<GridMapCatalog> OnDone)
         {
-            // On assets that don't have sprite, Check every frame until AssetPreview being made
+            // On assets that don't have sprite, check every frame until AssetPreview being made
             List<PendingPreview> pending = new();
 
             GridMapCatalog catalog = Collect(folders, pending);
@@ -106,7 +113,7 @@ namespace GridMap
                 AddSprites(guid, entries);
             }
 
-            // textures not sprites
+            // textures. not sprites
             // Put it in Catalog but cannot place
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", folders).Distinct())
             {
@@ -177,7 +184,7 @@ namespace GridMap
             TileBase tileBase = AssetDatabase.LoadAssetAtPath<TileBase>(path);
             CatalogEntry entry = NewEntry(guid, 0, path, tileBase.name, "Tile", PlacementGrid);
 
-            // Get Actual Sprite From Tilebase (which is not Tile like Rule Tile)
+            // Get Actual Sprite From Tilebase (which is not 'Tile' like Rule Tile)
             Sprite sprite = TileSpriteResolver.Resolve(tileBase);
 
             if (sprite != null)

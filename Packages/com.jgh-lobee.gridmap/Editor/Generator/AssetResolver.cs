@@ -1,3 +1,6 @@
+// Loads asset reference and finds sprites to place
+// assetref를 불러오고 배치할 스프라이트를 찾음
+
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -51,15 +54,15 @@ namespace GridMap
 
             if (asset is GameObject prefab)
             {
-                    SpriteRenderer spriteRenderer = prefab.GetComponentInChildren<SpriteRenderer>(true);
+                SpriteRenderer spriteRenderer = prefab.GetComponentInChildren<SpriteRenderer>(true);
 
-                    if (spriteRenderer == null) return null;
+                if (spriteRenderer == null) return null;
 
-                    Vector3 pos = prefab.transform.InverseTransformPoint(spriteRenderer.transform.position);
+                Vector3 pos = prefab.transform.InverseTransformPoint(spriteRenderer.transform.position);
 
-                    offset = new Vector2(pos.x, pos.y);
+                offset = new Vector2(pos.x, pos.y);
 
-                    return spriteRenderer.sprite;
+                return spriteRenderer.sprite;
             }
 
             return null;

@@ -1,3 +1,6 @@
+// Data Class for '.gridmap'. json  (JsonUtility)
+// '.gridmap' 파일에서 사용할 json 유틸리티 데이터 클래스
+
 using System;
 using UnityEngine;
 

@@ -1,3 +1,6 @@
+// Tool Menu about Exporting Catalog
+// Tool 메뉴에서 카탈로그 내보내기 관련
+
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -20,6 +23,7 @@ namespace GridMap
 
 
             Debug.Log($"[Catalog Export Completed : {catalog.assets.Length} (AssetPreview {previewCount}, icons {iconCount}) -> {CatalogExporter.CacheFolder}]");
+
             EditorUtility.RevealInFinder(Path.Combine(CatalogExporter.CacheFolder, CatalogExporter.CatalogFileName));
         }
 

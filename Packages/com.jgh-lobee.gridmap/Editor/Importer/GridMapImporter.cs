@@ -1,3 +1,6 @@
+// Import '.gridmap' files as TextAssets
+// '.gridmap' 파일을 TextAssets 형태로 가져옴
+
 using System.IO;
 using UnityEditor;
 using UnityEditor.AssetImporters;

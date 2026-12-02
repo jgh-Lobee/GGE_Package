@@ -1,3 +1,6 @@
+// Resolved data for generation
+// 생성할 때 사용할 layout에서 해석해둔 데이터들
+
 using System.Collections.Generic;
 using UnityEngine;
 

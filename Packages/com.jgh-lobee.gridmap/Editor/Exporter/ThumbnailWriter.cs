@@ -1,3 +1,6 @@
+// Writes PNG thumbnails for sprite, textures and preview icon
+// 스프라이트, 텍스처, 아이콘을 PNG 썸네일로 작성
+
 using System;
 using System.IO;
 using UnityEditor;
@@ -22,7 +25,7 @@ namespace GridMap
 
             SaveTexture(entry, sprite.texture, rect, CatalogExporter.SourceSprite);
         }
-        
+
         internal static void SaveIcon(PendingPreview pending)
         {
             Texture2D icon = AssetPreview.GetMiniThumbnail(pending.asset);

@@ -1,3 +1,6 @@
+// Writes tile layer into tile prefab placed at GGE
+// GGE에서 배치한 타일 레이어를 프리팹으로 생성
+
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;

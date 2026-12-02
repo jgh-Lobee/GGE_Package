@@ -1,3 +1,6 @@
+// Map Generation. read '.gridmap', resolve layout, write the tile prefab and object prefab into "<map>_Generated"
+// 맵 생성. '.gridmap' 을 읽고 레이아웃을 불러와 배치 좌표 값 계산, "<map>_Generated" 안에 타일 프리팹과 오브젝트 프리팹 생성
+
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -105,7 +108,6 @@ namespace GridMap
             {
                 Debug.LogError($"{info.asset.GetType().Name} is not fit with [GridMap] Layer {layerData.id}: Type {layerData.kind} ");
                 return null;
-
             }
 
             info.sprite = AssetResolver.FindSprite(info.asset, out Vector2 offset);

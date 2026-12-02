@@ -1,3 +1,6 @@
+// Creates Tile assets for sprite, reusing same Tile asset (same guid) for same sprite
+// 스프라이트의 Tile 에셋 생성. 같은 Tile(guid)에 같은 스프라이트 사용
+
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -6,8 +9,6 @@ namespace GridMap
 {
     internal static class TileAssetStore
     {
-        // Create Tile asset with sprite.
-        // Remain its GUID when it's same sprite
         public static TileBase GetOrCreateTile(Sprite sprite, string path)
         {
             AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite, out string guid, out long localId);
