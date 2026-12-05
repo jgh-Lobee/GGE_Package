@@ -37,7 +37,7 @@ namespace GridMap
                 string placement = layer.kind == GridMapGenerator.TileKind ? "Grid Placement" :
                                    layer.kind == GridMapGenerator.ObjectKind ? "General Placement" : $"Unknown Kind '{layer.kind}'";
 
-                EditorGUILayout.LabelField(layer.id, $"{placement}, {cellCount}칸");
+                EditorGUILayout.LabelField(layer.id, $"{placement}, {cellCount} cells");
 
                 if (layer.kind == GridMapGenerator.ObjectKind) objectCount += cellCount;
             }

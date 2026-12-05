@@ -260,7 +260,22 @@ namespace GridMap
         {
             string thumbnailFolder = Path.Combine(CacheFolder, ThumbnailFolderName);
 
-            if (Directory.Exists(thumbnailFolder)) Directory.Delete(thumbnailFolder, true);
+            if (Directory.Exists(thumbnailFolder))
+            {
+                DirectoryInfo dirInfo = new DirectoryInfo(thumbnailFolder);
+
+                if ((dirInfo.Attributes & FileAttributes.ReparsePoint) != 0)
+                {
+                    dirInfo.Delete();
+                }
+                else
+                {
+                    foreach (string file in Directory.GetFiles(thumbnailFolder, "*.png", SearchOption.TopDirectoryOnly))
+                    {
+                        File.Delete(file);
+                    }
+                }
+            }
 
             Directory.CreateDirectory(thumbnailFolder);
         }

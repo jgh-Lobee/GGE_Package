@@ -21,4 +21,7 @@ https://github.com/jgh-Lobee/GGE_Package.git?path=/Packages/com.jgh-lobee.gridma
 See the [GGE Readme](https://github.com/jgh-Lobee/GGE-GuidGridEditor).
 
 ## License
-GridMap for GGE (GGE_Package) is distributed under the MIT License. See [LICENSE](Packages/com.jgh-lobee.gridmap/LICENSE.md).
+GridMap for GGE (GGE_Package) is distributed under the MIT License. See [LICENSE](LICENSE.md).
+
+Unity is a trademark or registered trademark of Unity Technologies or its affiliates
+in the U.S. and elsewhere. GridMap for GGE is not affiliated with, sponsored by, or endorsed by Unity Technologies.

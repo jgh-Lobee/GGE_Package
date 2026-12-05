@@ -6,11 +6,16 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using System.Linq;
 
 namespace GridMap
 {
     public static class GridMapGenerator
     {
+        private const int MaxFootPrint = 256;
+        private const int MaxCellCoordinate = 1000000;
+        private const int ConfirmObjectCount = 5000;
+
         public const string TilesSuffix = "_Tiles";
         public const string ObjectsSuffix = "_Objects";
         public const string GridName = "Grid";
@@ -62,13 +67,20 @@ namespace GridMap
 
         private static GridMapLayout BuildGridMapLayout(GridMapData data, string path)
         {
+            int objectCount = data.layers.Where(l => l.kind == ObjectKind).Sum(l => l.cells.Length / 2);
+
+            if (objectCount > ConfirmObjectCount && !Application.isBatchMode && !EditorUtility.DisplayDialog("GridMap Generator", $"This grid map will generate {objectCount} GameObjects. Are you sure you want to continue?", "Yes", "No"))
+            {
+                return null;
+            }
+
             GridMapLayout layout = new GridMapLayout();
 
             layout.gridMapPath = path;
             layout.cellSize = ToVector3(data.grid.cellSize, new Vector3(1f, 1f, 0f));
             layout.cellGap = ToVector3(data.grid.cellGap, Vector3.zero);
 
-            if (layout.cellSize.x <= 0 || layout.cellSize.y <= 0)
+            if (!(layout.cellSize.x > 0) || !(layout.cellSize.y > 0))
             {
                 Debug.LogError($"Invalid cell size in grid map data from {path}");
                 return null;
@@ -90,6 +102,11 @@ namespace GridMap
 
         private static LayerInfo BuildLayerInfo(GridLayerData layerData, GridMapLayout layout)
         {
+            if (string.IsNullOrEmpty(layerData.id) || layerData.id.IndexOf('/') >= 0)
+            {
+                Debug.LogError($"[GridMap] Invalid layer id '{layerData.id}' (empty or contains '/') in {layout.gridMapPath}");
+                return null;
+            }
             LayerInfo info = new LayerInfo();
 
             info.data = layerData;
@@ -97,7 +114,7 @@ namespace GridMap
 
             if (info.asset == null)
             {
-                Debug.LogError($"Asset not found for layer {layerData.id}");
+                Debug.LogError($"[GridMap] Layer {layerData.id}: Asset not found at '{layerData.asset.guid}'");
                 return null;
             }
 
@@ -106,23 +123,58 @@ namespace GridMap
 
             if ((layerData.kind == TileKind && !isTile) || (layerData.kind == ObjectKind && !isPrefab) || (layerData.kind != TileKind && layerData.kind != ObjectKind))
             {
-                Debug.LogError($"{info.asset.GetType().Name} is not fit with [GridMap] Layer {layerData.id}: Type {layerData.kind} ");
+                Debug.LogError($"[GridMap] Layer {layerData.id}: Asset type {info.asset.GetType().Name} is not fit for kind {layerData.kind}");
                 return null;
             }
 
             info.sprite = AssetResolver.FindSprite(info.asset, out Vector2 offset);
 
-            if (layerData.footprint.Length == 2) info.footprint = new  Vector2Int(layerData.footprint[0], layerData.footprint[1]);
-            else info.footprint = LayerLayout.CalculateFootprint(info.sprite, layout);
+            if (layerData.footprint.Length == 2)
+            {
+                int w = layerData.footprint[0];
+                int h = layerData.footprint[1];
+
+                if (w < 1 || w > MaxFootPrint || h < 1 || h > MaxFootPrint)
+                {
+                    Debug.LogError($"[GridMap] Layer {layerData.id}: Footprint must be between 1 and {MaxFootPrint}, got [{w} x {h}]");
+                    return null;
+                }
+
+                info.footprint = new Vector2Int(w, h);
+            }
+            else if (layerData.footprint.Length != 0)
+            {
+                Debug.LogError($"[GridMap] Layer {layerData.id}: Footprint must be [width, height], got [{string.Join(", ", layerData.footprint)}]");
+                return null;
+            }
+            else
+            {
+                info.footprint = LayerLayout.CalculateFootprint(info.sprite, layout);
+            }
 
             if (info.sprite != null) info.pivotUnits = info.sprite.pivot / info.sprite.pixelsPerUnit - offset;
             else info.pivotUnits = new Vector2(layout.cellSize.x * 0.5f, layout.cellSize.y * 0.5f);
 
             info.stretch = LayerLayout.CalculateStretch(info.footprint, layout);
 
+            if (layerData.cells.Length % 2 != 0)
+            {
+                Debug.LogError($"[GridMap] Layer {layerData.id}: Cells must be [x, y], got {layerData.cells.Length}");
+                return null;
+            }
+
             for (int i = 0; i < layerData.cells.Length - 1; i += 2)
             {
-                info.cells.Add(new Vector2Int(layerData.cells[i], layerData.cells[i + 1]));
+                int x = layerData.cells[i];
+                int y = layerData.cells[i + 1];
+
+                if (x < -MaxCellCoordinate || x > MaxCellCoordinate || y < -MaxCellCoordinate || y > MaxCellCoordinate)
+                {
+                    Debug.LogError($"[GridMap] Layer {layerData.id}: Cell must be between {-MaxCellCoordinate} and {MaxCellCoordinate}, got [{x}, {y}]");
+                    return null;
+                }
+
+                info.cells.Add(new Vector2Int(x, y));
             }
 
             return info;

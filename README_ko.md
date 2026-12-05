@@ -23,4 +23,6 @@ https://github.com/jgh-Lobee/GGE_Package.git?path=/Packages/com.jgh-lobee.gridma
 [GGE Readme](https://github.com/jgh-Lobee/GGE-GuidGridEditor) 에서 이어집니다.
 
 ## 라이선스
-GridMap for GGE (GGE_Package)는 MIT License 하에 배포됩니다. [LICENSE](Packages/com.jgh-lobee.gridmap/LICENSE.md) 파일을 참고 바랍니다.
+GridMap for GGE (GGE_Package)는 MIT License 하에 배포됩니다. [LICENSE](LICENSE.md) 파일을 참고 바랍니다.
+
+'Unity', Unity 로고 및 기타 Unity 상표는 미국 및 기타 지역 내 Unity Technologies 또는 그 계열사의 상표 또는 등록상표입니다. GridMap for GGE는 Unity Technologies 또는 그 계열사와 제휴, 후원 또는 보증 관계가 없습니다.
