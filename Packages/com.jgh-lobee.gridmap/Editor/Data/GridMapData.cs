@@ -9,11 +9,15 @@ namespace GridMap
     [Serializable]
     public class GridMapData
     {
-        public int format = 1;
+        public int format = 2;
         public GridSettingsData grid = new();
         public float[] pivot = new float[2] { 0f, 0f };
         public GridLayerData[] layers = new GridLayerData[0];
 
+        // "bounds" : a point inside of bound
+        // "origin" : independent to pivot.
+        public string pivotMode = "bounds";
+        public int[] originCell = new int[2] { 0, 0 };
     }
 
     [Serializable]

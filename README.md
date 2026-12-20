@@ -14,8 +14,10 @@ Exports the asset catalog from the Unity editor for GGE and generates prefabs fr
 2. Click + -> Install package from git URL...
 3. Paste the URL below and click Install.
 ```
-https://github.com/jgh-Lobee/GGE_Package.git?path=/Packages/com.jgh-lobee.gridmap#v0.1.1
+https://github.com/jgh-Lobee/GGE_Package.git?path=/Packages/com.jgh-lobee.gridmap#v0.2.0
 ```
+
+- If you already installed an older version, change `#v0.1.1` to `#v0.2.0` in `Packages/manifest.json`, or add the URL again.
 
 ## Usage
 See the [GGE Readme](https://github.com/jgh-Lobee/GGE-GuidGridEditor).

@@ -35,14 +35,19 @@ namespace GridMap
 
         public static string GetTileFolder(string path) => $"{GetOutputFolder(path)}/Tiles";
 
-
         public static bool Generate(string path, bool reuseRoot)
         {
             GridMapData data = JsonUtility.FromJson<GridMapData>(File.ReadAllText(path));
 
             if (data == null)
             {
-                Debug.LogError($"Failed to read grid map data from {path}");
+                Debug.LogError($"[GridMap] Failed to read grid map data from {path}");
+                return false;
+            }
+
+            if (data.format != 1 && data.format != 2)
+            {
+                Debug.LogError($"[GridMap] Unsupported format {data.format} in {path}. Update the GridMap Package");
                 return false;
             }
 
@@ -95,7 +100,23 @@ namespace GridMap
                 layout.layers.Add(info);
             }
 
-            layout.pivotPosition = LayerLayout.CalculatePivotPosition(layout, data.pivot);
+            bool origin = data.pivotMode == "origin";
+
+            if (!origin && !string.IsNullOrEmpty(data.pivotMode) && data.pivotMode != "bounds")
+            {
+                Debug.LogError($"[GridMap] pivotMode must be \"bounds\" or \"origin\", got '{data.pivotMode}' in {path}");
+                return null;
+            }
+
+            if (origin && data.originCell != null && data.originCell.Length != 0 && data.originCell.Length != 2)
+            {
+                Debug.LogError($"[GridMap] originCell must be [x, y], got [{string.Join(", ", data.originCell)}] in {path}");
+                return null;
+            }
+
+            Vector2Int originCell = data.originCell != null && data.originCell.Length == 2 ? new Vector2Int(data.originCell[0], data.originCell[1]) : Vector2Int.zero;
+
+            layout.pivotPosition = origin ? LayerLayout.CalculateCellCorner(originCell, layout) : LayerLayout.CalculatePivotPosition(layout, data.pivot);
 
             return layout;
         }

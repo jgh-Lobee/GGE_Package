@@ -16,8 +16,10 @@ GGE에서 사용할 수 있도록 Unity 에디터에서 에셋 목록을 내보�
 2. 왼쪽 위 " + " 를 누르고 "git URL 에서 패키지 설치..." 를 누릅니다.
 3. 아래 URL을 복사해 붙여넣고 설치를 누릅니다.
 ```
-https://github.com/jgh-Lobee/GGE_Package.git?path=/Packages/com.jgh-lobee.gridmap#v0.1.1
+https://github.com/jgh-Lobee/GGE_Package.git?path=/Packages/com.jgh-lobee.gridmap#v0.2.0
 ```
+
+- 이전 버전을 설치했다면 `Packages/manifest.json`의 `#v0.1.1`을 `#v0.2.0`으로 바꾸거나, 위 URL로 다시 설치합니다.
 
 ## 사용법
 [GGE Readme](https://github.com/jgh-Lobee/GGE-GuidGridEditor) 에서 이어집니다.

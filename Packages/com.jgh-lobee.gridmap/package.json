@@ -1,6 +1,6 @@
 {
     "name": "com.jgh-lobee.gridmap",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "displayName": "GridMap for GGE",
     "description": "Imports .gridmap files made with GGE(GuidGridEditor) into Tilemaps and Prefabs",
     "unity": "6000.3",
